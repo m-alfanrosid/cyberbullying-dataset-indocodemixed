@@ -17,7 +17,7 @@ Code-Mixed Cyberbullying Detection."*
 
 **Total: 13,677 annotated tweets.** Splits are 64% / 16% / 20%.
 Class balance: 6,837 cyberbullying (label 1) and 6,840 non-cyberbullying
-(label 0). Inter-annotator agreement: Cohen's κ = 0.89 (three annotators).
+(label 0). Inter-annotator agreement: Cohen's κ = 0.89 (two annotators).
 
 ## Column dictionary
 
