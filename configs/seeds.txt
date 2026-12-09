@@ -1,0 +1,13 @@
+# Ten random seeds used for every model (all baselines and the
+# proposed configuration) in the multi-seed ablation.
+# One integer per line; used to seed Python, NumPy, and PyTorch.
+42
+123
+456
+789
+2025
+7
+2024
+99
+2026
+314
