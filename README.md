@@ -30,13 +30,12 @@ Cyberbullying Detection."*
 │       ├── train_data.xlsx / val_data.xlsx / test_data.xlsx
 │       └── *_with_codemixed_preprocessing.xlsx
 ├── notebooks/
-│   ├── 02_multi_seed_ablation.ipynb      # main experiments (3 configs × 10 seeds)
-│   ├── 03_ablation_evaluation.ipynb
+│   ├── multi_seed_ablation.ipynb      # main experiments (3 configs × 10 seeds)
+│   ├── ablation_evaluation.ipynb
 │   ├── baselines_clean_rerun.ipynb       # baselines on the clean data
-│   └── preliminary_single_run_model.ipynb# preliminary model (Focal/R-Drop/LLRD/EMA), NOT ablated
+│   └── leakage_free_rerun_IJIES_20265900_jupyter.ipynb
 └── src/
-    ├── make_clean_dataset.py     # builds the clean splits from the raw data (dedup + re-split)
-    └── sanitize_for_release.py   # anonymization used to produce the released files
+    └── make_clean_dataset.py     # builds the clean splits from the raw data (dedup + re-split)
 ```
 
 ## Reproducing the experiments
@@ -44,7 +43,7 @@ Cyberbullying Detection."*
 1. Install dependencies: `pip install -r requirements.txt`
 2. (Optional) rebuild the clean splits from the raw data:
    `python src/make_clean_dataset.py`
-3. Run `notebooks/02_multi_seed_ablation.ipynb` for the main multi-seed ablation,
+3. Run `notebooks/multi_seed_ablation.ipynb` for the main multi-seed ablation,
    and `notebooks/baselines_clean_rerun.ipynb` for the baseline comparison.
    The 10 seeds are in `configs/seeds.txt`; the final hyperparameters are in
    `configs/hyperparameters.md` (Table 2 of the paper).
