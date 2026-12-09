@@ -1,0 +1,40 @@
+# ============================================================
+# Requirements for:
+# "Is Multimodal Feature Fusion Necessary? A Multi-Seed Ablation
+#  Study of XLM-RoBERTa for Indonesian-English Code-Mixed
+#  Cyberbullying Detection"
+#
+# Python 3.10+ recommended.
+# These are the libraries used by the preprocessing, training,
+# evaluation, and statistical-analysis code.
+#
+# NOTE: pin the EXACT versions from your own run with:
+#       pip freeze > requirements.lock.txt
+# and commit that file too, for byte-level reproducibility.
+# ============================================================
+
+# --- Core deep learning (XLM-RoBERTa backbone) ---
+torch>=2.2,<2.7
+transformers>=4.44,<4.49
+tokenizers>=0.20
+
+# --- Data handling (.xlsx splits) ---
+pandas>=2.0
+numpy>=1.24,<2.2
+openpyxl>=3.1
+
+# --- Classical features, splitting & metrics ---
+scikit-learn>=1.3      # TF-IDF, StratifiedShuffleSplit, F1/accuracy/AUC
+scipy>=1.11            # exact Wilcoxon signed-rank, TOST
+
+# --- Statistical language-tag features (n-gram language ID) ---
+langdetect>=1.0.9
+
+# --- Hyperparameter search ---
+optuna>=3.4
+
+# --- Figures ---
+matplotlib>=3.7
+
+# --- Utilities ---
+tqdm>=4.66
