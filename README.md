@@ -34,8 +34,12 @@ Cyberbullying Detection."*
 │   ├── ablation_evaluation.ipynb
 │   ├── baselines_clean_rerun.ipynb       # baselines on the clean data
 │   └── leakage_free_rerun_IJIES_20265900_jupyter.ipynb
+├── results/
+│   └── clean_test_predictions.csv        # per-seed test predictions behind Tables 7-9 (30 runs x 2,557 tweets)
 └── src/
-    └── make_clean_dataset.py     # builds the clean splits from the raw data (dedup + re-split)
+    ├── make_clean_dataset.py     # builds the clean splits from the raw data (dedup + re-split)
+    ├── audit_and_sensitivity.py  # near-duplicate audit, strict-subset robustness check, sensitivity analysis
+    └── sanitize_for_release.py   # anonymization used to produce the released files
 ```
 
 ## Reproducing the experiments
@@ -43,7 +47,9 @@ Cyberbullying Detection."*
 1. Install dependencies: `pip install -r requirements.txt`
 2. (Optional) rebuild the clean splits from the raw data:
    `python src/make_clean_dataset.py`
-3. Run `notebooks/multi_seed_ablation.ipynb` for the main multi-seed ablation,
+3. (Optional) reproduce the near-duplicate audit and the sensitivity analysis from the saved predictions:
+   `python src/audit_and_sensitivity.py --data_dir data/clean --predictions results/clean_test_predictions.csv`
+4. Run `notebooks/02_multi_seed_ablation.ipynb` for the main multi-seed ablation,
    and `notebooks/baselines_clean_rerun.ipynb` for the baseline comparison.
    The 10 seeds are in `configs/seeds.txt`; the final hyperparameters are in
    `configs/hyperparameters.md` (Table 2 of the paper).
@@ -62,10 +68,13 @@ Cyberbullying Detection."*
 Class balance: **6,385 cyberbullying (label 1)** and **6,398 non-cyberbullying
 (label 0)**.
 
-**Annotation.** Inter-annotator agreement: **Cohen's κ = 0.89 (two
-annotators).** A sample of the data was first annotated by two annotators; once
-the agreement threshold (Cohen's κ) was met, annotation was extended to the full
-corpus.
+**Annotation.** The corpus was labeled by **two annotators**; no third
+annotator took part (earlier documentation that mentioned three annotators was
+an error). An **agreement subset** was first labeled independently by both
+annotators with the binary label (cyberbullying / non-cyberbullying).
+**Cohen's κ = 0.89** was computed from the observed and chance agreement between
+the two annotators' labels on the doubly-labeled items. Once agreement was
+satisfactory, labeling was extended to the full corpus.
 
 Per-split class distribution:
 
@@ -92,6 +101,16 @@ The clean splits are produced from the original annotated data by
    `random_state = 42`. Because every tweet text is now unique, the partitions
    are **text-disjoint by construction**.
 4. Zero cross-split exact-text overlap is asserted at the end.
+
+**Near-duplicate audit.** The splits are disjoint at the level of exact tweet
+text (0 of 2,045 validation and 0 of 2,557 test tweets share exact text with a
+training tweet). After lower-casing and removing user/URL placeholders and
+punctuation, 6 validation and 12 test tweets coincide with a training tweet; 81
+test tweets (3.2%) and 80 validation tweets (3.9%) have a training tweet with a
+character 3–5-gram TF-IDF cosine similarity of at least 0.80 (47 test tweets,
+1.8%, at 0.90). `src/audit_and_sensitivity.py` reproduces these counts. The data
+are de-identified and carry no author, thread or conversation identifiers, so
+author-level (source-disjoint) partitioning could not be defined or verified.
 
 **Caveats.** Only *exact* duplicates are removed; near-duplicates (paraphrases
 or near-copies) may remain — they were not removed because TF-IDF cosine
